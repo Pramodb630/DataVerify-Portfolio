@@ -60,6 +60,29 @@ Results are environment-specific and do not represent
 guaranteed production performance. Memory figures reflect
 observed extraction usage, not total application peak memory.
 
+
+## Product Showcase
+
+Explore DataVerify's application interface, automated
+validation workflows, mismatch detection, batch execution
+and large-volume performance benchmarks.
+
+### Latest Benchmark Highlights
+
+- 10 million source records
+- Nearly 20 million total rows processed
+- Execution time: 8 minutes 29 seconds
+- Observed extraction peak RAM: 146.72 MB
+- 1,000 intentional data mismatches detected
+- 3 missing target records identified
+- Source and target extraction verified
+
+[Download the DataVerify Product Showcase (PDF)](DataVerify_Product_Showcase.pdf)
+
+All demonstrations use synthetic test data.
+Benchmark results are environment-specific.
+
+
 ## Technology Stack
 
 - Python
