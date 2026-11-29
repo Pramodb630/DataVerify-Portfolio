@@ -1,2 +1,125 @@
-# DataVerify-Portfolio
-A local-first data validation and reconciliation platform built with Python, supporting Snowflake, PostgreSQL, automated reporting and large-volume data comparisons.
+
+# DataVerify
+
+### Local-First Data Validation & Reconciliation Platform
+
+**Early Preview | Python | Snowflake | PostgreSQL | Streamlit**
+
+DataVerify is an independently developed data validation
+platform designed to automate complex data quality checks,
+cross-database comparisons and reconciliation workflows.
+
+## Key Features
+
+- Database-to-Database validation
+- File-to-File validation
+- File-to-Database validation
+- Database-to-File validation
+- Automated batch validation
+- Large-volume data comparison
+- Primary and composite key validation
+- Record count and schema validation
+- Duplicate and null key detection
+- Missing and additional record identification
+- Column-level mismatch detection
+- Configurable data normalization
+- Automated HTML, Excel and CSV reporting
+
+## Supported Data Sources
+
+| Data Source | Supported |
+|---|---|
+| Snowflake | Yes |
+| PostgreSQL | Yes |
+| SQLite | Yes |
+| CSV | Yes |
+| Excel | Yes |
+
+## Performance Benchmarks
+
+Tested locally using synthetic datasets.
+
+| Dataset | Comparison | Execution Time |
+|---|---|---|
+| 100,000 rows | Cross-database | Tested |
+| 1 million rows | PostgreSQL to PostgreSQL | 69.08 sec |
+| 1 million rows | PostgreSQL to Snowflake | 166.84 sec |
+| 5 million rows | PostgreSQL to PostgreSQL | 316.43 sec |
+| 10 million rows | PostgreSQL to PostgreSQL | 566.92 sec |
+| 1 million rows, 50 columns | Composite key comparison | 256.47 sec |
+
+### 10 Million Row Benchmark
+
+- Execution time: approximately 9 minutes 27 seconds
+- Observed extraction peak RAM: 138.23 MB
+- Disk-backed comparison storage: approximately 1 GB
+- Adaptive chunk-based processing
+- Extraction completeness verification
+
+Results are environment-specific and do not represent
+guaranteed production performance. Memory figures reflect
+observed extraction usage, not total application peak memory.
+
+## Technology Stack
+
+- Python
+- Streamlit
+- Pandas
+- Snowflake Connector
+- PostgreSQL / Psycopg
+- SQLite
+- OpenPyXL
+- Git and GitHub
+
+## Architecture
+
+Data Sources
+    |
+    v
+Database and File Connectors
+    |
+    v
+Chunk-Based Data Extraction
+    |
+    v
+Validation and Normalization Engine
+    |
+    v
+Data Comparison and Reconciliation
+    |
+    v
+HTML / Excel / CSV Reports
+
+## Privacy-First Design
+
+- Local-first, self-hosted architecture
+- No external customer data uploads
+- Customer-controlled database connections
+- Read-only database access required
+- Dynamic connection configuration
+- Snowflake private-key authentication
+- Local report generation
+
+## Project Status
+
+Early Preview - Active Development
+
+The core validation framework, reporting engine and
+large-volume comparison capabilities have been implemented
+and tested using synthetic datasets.
+
+Production readiness and independent security auditing
+remain future milestones.
+
+## About This Repository
+
+This repository showcases DataVerify's capabilities,
+architecture, performance benchmarks and product development.
+
+The proprietary application source code is maintained
+in a separate private repository.
+
+## Contact
+
+Open to professional collaboration, product feedback,
+data engineering and data quality automation opportunities.
