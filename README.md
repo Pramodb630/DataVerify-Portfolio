@@ -35,30 +35,51 @@ cross-database comparisons and reconciliation workflows.
 | CSV | Yes |
 | Excel | Yes |
 
+
 ## Performance Benchmarks
 
-Tested locally using synthetic datasets.
+All benchmarks were successfully executed locally using synthetic datasets.
 
 | Dataset | Comparison | Execution Time |
-|---|---|---|
-| 100,000 rows | Cross-database | Tested |
+|---|---|---:|
 | 1 million rows | PostgreSQL to PostgreSQL | 69.08 sec |
 | 1 million rows | PostgreSQL to Snowflake | 166.84 sec |
 | 5 million rows | PostgreSQL to PostgreSQL | 316.43 sec |
-| 10 million rows | PostgreSQL to PostgreSQL | 566.92 sec |
+| **10 million rows** | **PostgreSQL to PostgreSQL** | **508.94 sec** |
 | 1 million rows, 50 columns | Composite key comparison | 256.47 sec |
 
-### 10 Million Row Benchmark
+### 10 Million Row Benchmark — V7.4
 
-- Execution time: approximately 9 minutes 27 seconds
-- Observed extraction peak RAM: 138.23 MB
-- Disk-backed comparison storage: approximately 1 GB
-- Adaptive chunk-based processing
+| Performance Metric | Result |
+|---|---:|
+| Source records | 10,000,000 |
+| Target records | 9,999,997 |
+| Total rows processed | 19,999,997 |
+| Execution time | 8 minutes 29 seconds |
+| Observed extraction peak RAM | 146.72 MB |
+| Disk-backed comparison storage | 1,001.36 MB |
+| Matched records | 9,998,997 |
+| Mismatched records | 1,000 |
+| Only in source | 3 |
+| Only in target | 0 |
+| Source extraction | VERIFIED |
+| Target extraction | VERIFIED |
+| Schema validation (column names) | PASS |
+| Key validation | PASS |
+
+### Large-Volume Processing Capabilities
+
+- Adaptive chunk-based data extraction
+- Memory-efficient disk-backed comparison
 - Extraction completeness verification
+- Composite key support
+- Resource monitoring and safety controls
+- Complete mismatch counts with controlled detail sampling
+- Automated HTML, Excel and CSV reporting
 
-Results are environment-specific and do not represent
-guaranteed production performance. Memory figures reflect
-observed extraction usage, not total application peak memory.
+All intentionally introduced discrepancies were successfully identified.
+
+Benchmark results are environment-specific and do not represent guaranteed production performance. Memory figures reflect observed extraction-stage usage, not total application peak memory.
 
 
 ## Product Showcase
