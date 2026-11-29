@@ -71,24 +71,42 @@ observed extraction usage, not total application peak memory.
 - OpenPyXL
 - Git and GitHub
 
-## Architecture
 
-Data Sources
-    |
-    v
-Database and File Connectors
-    |
-    v
-Chunk-Based Data Extraction
-    |
-    v
-Validation and Normalization Engine
-    |
-    v
-Data Comparison and Reconciliation
-    |
-    v
-HTML / Excel / CSV Reports
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[DataVerify User Interface - Streamlit]
+    A --> B[Single Validation]
+    A --> C[Batch Validation]
+    A --> D[Large-Volume Validation]
+
+    B --> E[Data Connectors]
+    C --> E
+    D --> E
+
+    E --> F[Snowflake]
+    E --> G[PostgreSQL]
+    E --> H[SQLite]
+    E --> I[CSV and Excel]
+
+    E --> J[Data Extraction]
+    J --> K[Validation Engine]
+    J --> L[Disk-Based Comparison Engine]
+
+    K --> M[Normalization and Reconciliation]
+    L --> M
+
+    M --> N[Reporting Engine]
+    N --> O[Excel Reports]
+    N --> P[HTML Reports]
+    N --> Q[CSV Reports]
+```
+
+All validation processing and report generation take place
+within the customer's local or self-hosted environment.
+```
+
 
 ## Privacy-First Design
 
